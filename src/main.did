@@ -1,0 +1,67 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type Product = 
+ record {
+   category: text;
+   description: text;
+   id: nat;
+   imageUrl: text;
+   name: text;
+   price: nat;
+   rating: float64;
+   reviewCount: nat;
+   sizes: vec text;
+   stock: nat;
+ };
+type OrderItem = 
+ record {
+   name: text;
+   price: nat;
+   productId: nat;
+   quantity: nat;
+   size: text;
+ };
+type Order = 
+ record {
+   buyerId: principal;
+   createdAt: int;
+   id: nat;
+   items: vec OrderItem;
+   status: text;
+   totalAmount: nat;
+ };
+type CartItem = 
+ record {
+   productId: nat;
+   quantity: nat;
+   size: text;
+ };
+service : {
+  _initializeAccessControlWithSecret: (userSecret: text) -> ();
+  addProduct: (name: text, description: text, category: text, price: 
+   nat, sizes: vec text, imageUrl: text, stock: nat) -> (nat);
+  addToCart: (productId: nat, size: text, quantity: nat) -> (bool);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  clearCart: () -> ();
+  deleteProduct: (id: nat) -> (bool);
+  getAllOrders: () -> (vec Order) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getCart: () -> (vec CartItem) query;
+  getMyOrders: () -> (vec Order) query;
+  getProductById: (id: nat) -> (opt Product) query;
+  getProducts: () -> (vec Product) query;
+  getProductsByCategory: (category: text) -> (vec Product) query;
+  isCallerAdmin: () -> (bool) query;
+  placeOrder: () -> (nat);
+  removeFromCart: (productId: nat, size: text) -> (bool);
+  searchProducts: (q: text) -> (vec Product) query;
+  seedProducts: () -> ();
+  updateCartItem: (productId: nat, size: text, quantity: nat) -> (bool);
+  updateOrderStatus: (orderId: nat, status: text) -> (bool);
+  updateProduct: (id: nat, name: text, description: text, category: text,
+   price: nat, sizes: vec text, imageUrl: text, stock: nat) -> (bool);
+}
